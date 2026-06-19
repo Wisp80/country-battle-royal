@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>CBR</title>
+
+    <link rel='stylesheet' href='css/index.css'>
+</head>
+
+<body>
+<div class="global">
+
+    <div class="global-left">
+        <div class="current-countries">
+            <h1 class="global-header">CURRENT COUNTRIES LIST</h1>
+            <ul class="country-list" id="country-list"></ul>
+        </div>
+    </div>
+
+    <div class="global-center">
+        <div class="past-move">
+            <h1 class="global-header">PAST MOVE</h1>
+            <div class="past-move-info" id="past-move-info"></div>
+        </div>
+
+        <div class="current-move" id="current-move">
+            <h1 class="global-header">CURRENT MOVE</h1>
+            <button class="roll-action" id="roll-action">START</button>
+        </div>
+    </div>
+
+    <div class="global-right">
+        <h1 class="global-header">GAME HISTORY</h1>
+        <div class="game-history" id="game-history"></div>
+
+        <h1 class="global-header">SETTINGS</h1>
+        <div class="settings" id="settings">
+            <div class="settings-chances" id="settings-chances">
+                Set chances for actions:
+                <div class="settings-chances-input-wrapper">
+                    Attack: <input id="settings-attack-chance"
+                                   class="settings-chances-input"
+                                   type="number" min="0" max="100" step="1" value="60">%
+                </div>
+                <div class="settings-chances-input-wrapper">
+                    Alliance: <input id="settings-alliance-chance"
+                                     class="settings-chances-input"
+                                     type="number" min="0" max="100" step="1" value="25">%
+                </div>
+                <div class="settings-chances-input-wrapper">
+                    Civil War: <input id="settings-civil-war-chance"
+                                      class="settings-chances-input"
+                                      type="number" min="0" max="100" step="1" value="10">%
+                </div>
+                <div class="settings-chances-input-wrapper">
+                    Unification: <input id="settings-unification-chance"
+                                        class="settings-chances-input"
+                                        type="number" min="0" max="100" step="1" value="5">%
+                </div>
+
+                <button class="settings-chances-confirm-button" id="settings-chances-confirm-button">Confirm</button>
+            </div>
+
+            <div>
+                <button class="settings-reset-help" id="settings-reset">Restart</button>
+            </div>
+
+            <div>
+                <button class="settings-reset-help" id="settings-help">Help</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h1>Country Battle Royal</h1>
+        <div>This game is supposed to be played in paint or other image editing software.</div>
+        <br>
+        <div>The rules:</div>
+        <ul>
+            <li>You need to have a political map ready in your image editing software.</li>
+            <li>You also need a list of every country on the map. The default list is 193 UN-member states. To play
+                with a custom list of countries
+                <button class="modal-copy-button" id="modal-copy-button">Copy</button>
+                your list. Every line counts as a country.
+            </li>
+            <li>The game is turn-based.</li>
+            <li>Every turn a country and an action is chosen. The action can be: attack, alliance, civil war or
+                unification.
+            </li>
+        </ul>
+
+        <div>
+            <h2>Attack</h2>
+            <div>Every country has an HP of 10 at the start of the game. A country can attack another country
+                with attack power of 1 to 5. If the power is 5 then the attacked country immediately collapses. The
+                direction of the attack is chosen by spinning arrow.
+            </div>
+
+            <h2>Alliance</h2>
+            <div>Any country can be allied to any other country. If there are 2 members in the alliance,
+                each member's attack power will be increased by 1. 4 members -> +2; 6 members -> +3; 8 members -> +4.
+                Same bonus goes for defense against an attacking country.
+            </div>
+
+            <h2>Civil war</h2>
+            <div>Any country can have up to 2 civil wars that split it into 2 countries. When a third one happens, a new
+                country does not appear and the land of the original country is split between its neighbors evenly.
+            </div>
+
+            <h2>Unification</h2>
+            <div>Any country can unify with any neighboring country. After the unification, their
+                alliances merge (if they have any). The direction of the unification is chosen by spinning arrow.
+            </div>
+        </div>
+
+        <button class="modal-ok-button" id="close-modal">Got it</button>
+    </div>
+</div>
+
+<script src='./js/index.js' type="module"></script>
+<script src='./js/action-handle.js' type="module"></script>
+<script src='./js/data.js' type="module"></script>
+<script src='./js/helper.js' type="module"></script>
+<script src='./js/history.js' type="module"></script>
+<script src='js/memory/load.js' type="module"></script>
+<script src='./js/modal.js' type="module"></script>
+<script src='./js/past-move.js' type="module"></script>
+<script src='js/memory/reset.js' type="module"></script>
+<script src='js/memory/save.js' type="module"></script>
+<script src='./js/settings.js' type="module"></script>
+<script src='./js/start-button.js' type="module"></script>
+</body>
+
+<footer></footer>
+
+</html>

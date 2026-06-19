@@ -1,0 +1,339 @@
+.global {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-around;
+    border: 1px solid black;
+}
+
+.global-left {
+    font-family: Verdana;
+    display: flex;
+    flex-direction: column;
+    margin: 5px;
+    width: 40%;
+    border: 2px solid orange;
+}
+
+.global-center {
+    font-family: Verdana;
+    display: flex;
+    flex-direction: column;
+    margin: 5px;
+    width: 33%;
+    border: 2px solid deeppink;
+}
+
+.global-right {
+    font-family: Verdana;
+    display: flex;
+    flex-direction: column;
+    margin: 5px;
+    width: 27%;
+    border: 2px solid #2ed81f;
+}
+
+.global-header {
+    font-family: Verdana;
+    align-self: center;
+}
+
+.current-countries {
+    font-family: Verdana;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.country-list {
+    max-height: 100%;
+    columns: 1;
+}
+
+.country-list:has(li:first-child:nth-last-child(n+40)) {
+    columns: 2;
+    column-gap: 150px;
+}
+
+.country-list:has(li:first-child:nth-last-child(n+80)) {
+    columns: 3;
+    column-gap: 100px;
+}
+
+.country-list:has(li:first-child:nth-last-child(n+120)) {
+    columns: 4;
+    column-gap: 50px;
+}
+
+.country-list:has(li:first-child:nth-last-child(n+160)) {
+    columns: 5;
+    column-gap: 20px;
+}
+
+.past-move {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.past-move-info {
+    font-family: Verdana;
+    font-size: 26px;
+    margin: 5px;
+    height: 150px;
+    width: 90%;
+    align-self: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid red;
+}
+
+.current-move {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.roll-action {
+    font-family: Verdana;
+    align-self: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px;
+    height: 150px;
+    width: 90%;
+    font-size: 60px;
+    user-select: none;
+    border: 2px solid black;
+}
+
+.attack-unification-input {
+    font-family: Verdana;
+    margin: 5px;
+    padding-top: 5px;
+    font-size: 20px;
+    width: 160px;
+    user-select: none;
+}
+
+.attack-unification-message {
+    font-family: Verdana;
+    font-size: 20px;
+    margin-top: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+.spinner-canvas {
+    border: 3px solid deepskyblue;
+}
+
+.attack-cw-unification-confirm-button {
+    font-family: Verdana;
+    font-size: 40px;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.basic-current-move-box {
+    font-family: Verdana;
+    font-size: 26px;
+    margin-top: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+    width: 90%;
+    align-self: center;
+    border: 2px solid #53e5dd;
+    user-select: none;
+}
+
+.civil-war-new-country-container {
+    font-family: Verdana;
+    font-size: 26px;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+    width: 90%;
+    border: 2px solid #904dd7;
+    user-select: none;
+}
+
+.civil-war-new-country-input {
+    font-family: Verdana;
+    margin-left: 10px;
+    font-size: 26px;
+    width: 300px;
+    height: 45px;
+}
+
+.unification-new-country-input {
+    font-family: Verdana;
+    font-size: 20px;
+    margin-left: 5px;
+}
+
+.modal {
+    display: none;
+    flex-direction: row;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    font-family: Verdana;
+    background-color: #fefefe;
+    margin: 3% auto;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    max-height: 80%;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-copy-button {
+    font-family: Verdana;
+    font-size: 16px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    font-weight: bold;
+}
+
+.copy-screen-textarea {
+    font-family: Verdana;
+    height: 80%;
+    font-size: 18px;
+}
+
+.copy-screen-submit-button {
+    font-family: Verdana;
+    background-color: #9ed591;
+    align-self: center;
+    font-size: 30px;
+    margin-top: 24px;
+    width: 50%;
+    user-select: none;
+}
+
+.copy-screen-submit-button:hover {
+    background-color: #78d862;
+}
+
+.modal-ok-button {
+    font-family: Verdana;
+    background-color: #cbcbcb;
+    align-self: center;
+    margin-top: 24px;
+    font-size: 30px;
+    width: 50%;
+    user-select: none;
+}
+
+.modal-ok-button:hover {
+    background-color: #dfdfdf;
+}
+
+.game-history {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+    max-height: 400px;
+    overflow-y: auto;
+    margin-top: 5px;
+    margin-left: 15px;
+    margin-right: 15px;
+    padding-bottom: 40px;
+
+    border: 2px solid #07782f;
+}
+
+.new-move {
+    position: absolute;
+    margin-top: 20px;
+    margin-left: 20px;
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.settings {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-left: 15px;
+    margin-right: 15px;
+    padding: 10px 0;
+
+    border: 2px solid #ae3400;
+}
+
+.settings-chances {
+    font-family: Verdana;
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-chances-input-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.settings-chances-input {
+    font-family: Verdana;
+    font-size: 18px;
+    width: 26%;
+}
+
+.settings-chances-confirm-button {
+    font-family: Verdana;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.settings-chances-error-message {
+    color: #d02b00;
+}
+
+.settings-reset-help {
+    font-family: Verdana;
+    font-size: 18px;
+    height: 80px;
+    width: 100%;
+}
